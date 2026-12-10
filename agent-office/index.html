@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Office</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header id="topbar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>Agent Office</div>
+      <nav id="nav" aria-label="Trang">
+        <a href="#office" data-view="office">Văn phòng</a>
+        <a href="#dashboard" data-view="dashboard">Dashboard</a>
+        <a href="#log" data-view="log">Nhật ký</a>
+      </nav>
+      <div class="top-stats">
+        <span class="chip"><i class="dot" data-status="running"></i><b id="n-running">0</b> đang chạy</span>
+        <span class="chip"><i class="dot" data-status="done"></i><b id="n-done">0</b> đã xong</span>
+        <span class="chip"><b id="n-sessions">0</b> phiên</span>
+        <span class="chip" title="Thời gian server đã chạy">⏱ <b id="uptime">0s</b></span>
+        <span id="conn" data-on="false">mất kết nối</span>
+      </div>
+    </header>
+
+    <div id="views">
+      <section id="view-office" class="view">
+        <main id="stage">
+          <canvas id="scene"></canvas>
+          <div id="labels"></div>
+          <p id="hint">Kéo để xoay · cuộn để phóng · bấm vào bàn để lọc</p>
+        </main>
+        <aside id="panel">
+          <div id="filter" hidden>
+            <span>Đang lọc: <b id="filter-name"></b></span>
+            <button id="filter-clear" type="button">Bỏ lọc</button>
+          </div>
+          <section>
+            <h2>Đang chạy</h2>
+            <ul id="list-running"></ul>
+          </section>
+          <section>
+            <h2>Đã hoàn thành</h2>
+            <ul id="list-done"></ul>
+          </section>
+        </aside>
+      </section>
+
+      <section id="view-dashboard" class="view page" hidden>
+        <div class="filters">
+          <div class="seg" id="f-range" role="group" aria-label="Khoảng thời gian">
+            <button type="button" data-range="today">Hôm nay</button>
+            <button type="button" data-range="7">7 ngày</button>
+            <button type="button" data-range="30">30 ngày</button>
+            <button type="button" data-range="all">Tất cả</button>
+          </div>
+          <label>Dự án
+            <select id="f-project"><option value="">Tất cả dự án</option></select>
+          </label>
+        </div>
+        <div id="kpis" class="kpis"></div>
+        <div class="grid">
+          <article class="card wide">
+            <h2>Dòng thời gian</h2>
+            <p class="sub">Mỗi thanh là một lượt chạy của một vai. Rê chuột để xem chi tiết.</p>
+            <div id="timeline"></div>
+          </article>
+          <article class="card wide">
+            <h2>Theo vai</h2>
+            <div class="scroll"><table id="role-table"></table></div>
+          </article>
+          <article class="card">
+            <h2>Tổng thời gian làm việc theo vai</h2>
+            <div id="chart-time" class="bars"></div>
+          </article>
+          <article class="card">
+            <h2>Công cụ được gọi nhiều nhất</h2>
+            <div id="chart-tools" class="bars"></div>
+          </article>
+          <article class="card wide">
+            <h2>Phiên Claude đang mở</h2>
+            <div class="scroll"><table id="session-table"></table></div>
+          </article>
+        </div>
+        <p class="foot" id="data-note"></p>
+      </section>
+
+      <section id="view-log" class="view page" hidden>
+        <article class="card wide">
+          <h2>Nhật ký sự kiện</h2>
+          <p class="sub">200 sự kiện gần nhất, mới nhất ở trên.</p>
+          <div class="scroll"><table id="log-table"></table></div>
+        </article>
+      </section>
+    </div>
+    <div id="tip" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

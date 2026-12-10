@@ -1,0 +1,21 @@
+{
+  "name": "agent-office",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.js",
+    "build": "vite build",
+    "start": "node server.js",
+    "demo": "node demo.js",
+    "service:install": "node service.js install",
+    "service:uninstall": "node service.js uninstall",
+    "service:status": "node service.js status"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

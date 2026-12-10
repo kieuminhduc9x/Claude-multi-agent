@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "agent-office",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["agent-office/server.js"],
+      "port": 4317
+    },
+    {
+      "name": "agent-office-dang-chay",
+      "url": "http://localhost:4317",
+      "port": 4317
+    }
+  ]
+}

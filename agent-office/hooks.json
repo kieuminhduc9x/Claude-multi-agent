@@ -1,0 +1,15 @@
+{
+  "_ghi_chu": "Đoạn hooks ĐÃ được thêm vào ~/.claude/settings.json ngày 2026-12-10 (bên cạnh hooks của Orca). Sao lưu trước khi thêm: ~/.claude/settings.json.bak-2026-12-10-hooks. Gỡ: xóa các mục có command dưới đây.",
+  "command": "curl -s -m 1 -o /dev/null -X POST -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:4317/event 2>/dev/null || true",
+  "events": {
+    "UserPromptSubmit": null,
+    "Stop": null,
+    "StopFailure": null,
+    "SessionEnd": null,
+    "SubagentStart": null,
+    "SubagentStop": null,
+    "PreToolUse": "*",
+    "PostToolUseFailure": "*",
+    "Notification": null
+  }
+}
