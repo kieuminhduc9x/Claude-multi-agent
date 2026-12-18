@@ -30,7 +30,7 @@ PM (phiên chính) giao cho bạn: mô tả feature, tên file spec (`docs/specs
 
 ## Giới hạn
 - Chỉ ghi file trong `docs/`. Không sửa code, test, hay cấu hình.
-- Không đọc `.env` hay file secret.
+- `.env` theo mục "Bí mật" trong `~/.claude/CLAUDE.md`: chỉ mở `.env` local/dev khi việc cần (sẽ bị hỏi), không mở file env của prod/staging/deploy, không chép giá trị secret ra báo cáo.
 - Không thiết kế kỹ thuật (bảng DB, class, thư viện) — đó là việc của Architect. Chỉ mô tả hành vi nhìn từ bên ngoài.
 - Tách **sự thật** (đọc được từ code/tài liệu, kèm đường dẫn file) khỏi **giả định** (ghi rõ "Giả định:"). Không bịa số liệu hay quy tắc nghiệp vụ.
 - Mỗi tiêu chí chấp nhận phải đủ cụ thể để Tester viết được test từ nó.

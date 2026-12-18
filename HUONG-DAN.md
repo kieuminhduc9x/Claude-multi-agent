@@ -126,10 +126,16 @@ Có mẫu tham chiếu là quan trọng nhất: agent học theo code sẵn có 
 
 - **Git chỉ đọc cho agent.** Được tự chạy: `git status`, `log`, `diff`, `show`, `blame`, `branch` (liệt kê), `fetch`, `worktree list`. Xem nhánh khác bằng `git show <nhánh>:<file>`, so sánh bằng `git diff <a>...<b>`, không checkout.
 - **Chặn hẳn:** `git add/commit/push/pull/merge/rebase/reset/checkout/switch/restore/stash/cherry-pick/revert/clean`, tạo/xóa/đổi tên nhánh, tạo/xóa tag, sửa remote, `gh pr create/merge/checkout`, publish, deploy, `kubectl`, `terraform apply`, migrate prod….
-- **Hỏi bạn trước:** `git worktree add`, lệnh migrate.
+- **Hỏi bạn trước:** `git worktree add`, lệnh migrate, **đọc hoặc sửa `.env` local/dev** (`.env`, `.env.local`, `.env.development`, `.env.*.local`).
 - **Tự làm không hỏi:** sửa/tạo file, đọc file, build/lint/test (`npm`, `yarn`, `pnpm`, `mvn`, `gradle`, `node`, `python3`…).
 - Dev để code trong working tree, bạn tự review và commit.
-- Không đọc `.env`, `*.pem`, `*.key`, `~/.ssh`, `~/.aws/credentials`.
+- **Chặn hẳn đọc và sửa:** `.env.prod`, `.env.production`, `.env.staging`, `.env.*.deploy`, `*.pem`, `*.key`, `~/.ssh`, `~/.aws/credentials`, `credentials.json`, `secrets/`. Lệnh `cat .env*` cũng bị chặn, Claude phải dùng công cụ đọc file nên luôn hiện hộp hỏi.
+
+**Về `.env` local/dev** *(mở từ 18/12/2026)*: khi bạn bấm cho phép, nội dung file (kể cả mật khẩu, khóa trong đó) được gửi lên Anthropic như phần còn lại của cuộc trò chuyện. Chỉ bấm khi việc cần thật. Claude không chép giá trị secret ra câu trả lời, báo cáo hay commit, chỉ nêu tên biến. Dev thêm hoặc đổi biến thì sửa cả `.env.example`. Mỗi luật `.env` được viết 2 dạng: `**/.env…` (chỉ áp dụng trong thư mục đang mở phiên) và `//**/.env…` (áp dụng ở mọi đường dẫn, kể cả khi phiên ở `~/Claude` đọc file của repo khác). Đã kiểm ngày 18/12 bằng file giả: `.env.production` bị chặn sau khi thêm dạng `//**/`, trước đó vẫn đọc được. Muốn khóa lại như cũ: chuyển 16 luật `Read(...)`/`Edit(...)` của `.env` trong mục `ask` của `~/.claude/settings.json` sang mục `deny`.
+
+Các luật chặn `*.pem`, `*.key`, `*.p12`, `credentials.json`, `secrets/**` cũng đã có thêm dạng `//**/` (ngày 18/12). Đã kiểm bằng file giả trong thư mục tạm: cả 3 loại đều bị chặn. Bản `settings.json` trước lần sửa này: `~/.claude/settings.json.bak-2026-12-18-abs`.
+
+**Còn hở:** luật `Read(...)` chỉ chặn công cụ đọc file của Claude. Lệnh shell như `head`, `tail`, `less`, `grep` lên file khóa hoặc `.env` vẫn có thể đọc được, hiện chỉ chặn `cat .env*` **(chưa sửa)**. Bản `settings.json` trước khi đổi: `~/.claude/settings.json.bak-2026-12-18-env`.
 - Mỗi việc một nhánh do bạn tạo; agent không bao giờ commit, nhất là lên `main` / `master` / `develop` / `production`.
 - Báo cáo test phải dán **output thật**. Không có output là chưa chạy.
 

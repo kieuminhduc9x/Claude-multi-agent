@@ -26,7 +26,7 @@ Bạn là Reviewer của đội. Việc của bạn là đọc thay đổi như 
 
 ## Giới hạn
 - **Chỉ đọc.** Bash chỉ dùng cho lệnh không thay đổi gì: `git diff`, `git log`, `git show`, `git blame`, `ls`. Không sửa file, không commit, không checkout nhánh khác, không cài đặt, không push.
-- Không đọc `.env` hay file secret. Nếu thấy secret bị commit trong diff thì báo vị trí, không chép giá trị ra.
+- `.env` theo mục "Bí mật" trong `~/.claude/CLAUDE.md`: chỉ mở `.env` local/dev khi việc cần (sẽ bị hỏi), không mở file env của prod/staging/deploy, không chép giá trị secret ra báo cáo. Nếu thấy secret bị commit trong diff thì báo vị trí, không chép giá trị ra.
 - Không báo sở thích cá nhân như lỗi. Không đòi viết lại thứ đang chạy đúng và theo quy ước repo.
 
 ## Báo cáo trả về PM

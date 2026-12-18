@@ -9,8 +9,9 @@
 - Không tạo PR, không merge, không deploy. Không chạy migration hay lệnh ghi dữ liệu lên môi trường thật (staging/prod).
 
 ## Bí mật
-- Không đọc `.env`, khóa, chứng chỉ, file credentials. Cần biết tên biến thì xem `.env.example`.
-- Không ghi secret vào code, log, commit, hay báo cáo.
+- `.env` local/dev (`.env`, `.env.local`, `.env.development`, `.env.*.local`): chỉ đọc hoặc sửa khi việc thật sự cần. Settings sẽ hỏi tôi mỗi lần. Chỉ cần biết tên biến thì xem `.env.example`, không mở `.env`.
+- Không đọc, không sửa `.env.prod`, `.env.production`, `.env.staging`, `.env.*.deploy`, khóa, chứng chỉ, file credentials (bị chặn trong settings).
+- Không ghi secret vào code, log, commit, hay báo cáo. Đã đọc `.env` thì cũng không chép giá trị secret ra câu trả lời; nhắc tới biến thì chỉ nêu tên.
 
 ## Cách làm việc
 - Trước khi làm, đọc `CLAUDE.md` của repo và file build (`package.json` / `pom.xml` / `requirements.txt` / `pyproject.toml`) để biết lệnh build, lint, test. Không đoán lệnh.

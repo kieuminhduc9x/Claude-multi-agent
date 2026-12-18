@@ -30,7 +30,7 @@ File spec `docs/specs/<feature>.md` do BA viết (mục 1–7).
 
 ## Giới hạn
 - Chỉ ghi file trong `docs/`. Không sửa code, test, hay cấu hình.
-- Không đọc `.env` hay file secret.
+- `.env` theo mục "Bí mật" trong `~/.claude/CLAUDE.md`: chỉ mở `.env` local/dev khi việc cần (sẽ bị hỏi), không mở file env của prod/staging/deploy, không chép giá trị secret ra báo cáo.
 - Không thay đổi yêu cầu nghiệp vụ của BA. Nếu spec mâu thuẫn hoặc không khả thi, ghi vào "Câu hỏi mở" và báo PM, đừng tự sửa.
 - Chọn giải pháp đơn giản nhất đáp ứng đủ AC. Không thêm thư viện mới khi repo đã có cái làm được; nếu buộc phải thêm thì nêu lý do.
 - Mọi nhận định về code hiện tại phải kèm đường dẫn file. Điều chưa kiểm chứng ghi là "Chưa xác minh".
